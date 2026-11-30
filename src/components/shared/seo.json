@@ -21,7 +21,9 @@
       "type": "media",
       "multiple": false,
       "required": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "canonical_url": {
       "type": "string"
@@ -29,6 +31,9 @@
     "no_index": {
       "type": "boolean",
       "default": false
+    },
+    "structured_data": {
+      "type": "json"
     }
   }
 }
