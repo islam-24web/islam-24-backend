@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_media_chapters",
+  "info": {
+    "displayName": "Chapter",
+    "icon": "clock",
+    "description": "فصل داخل تسجيل: عنوان ووقت البداية بالثواني."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "startSeconds": {
+      "type": "integer",
+      "required": true,
+      "min": 0,
+      "max": 86400
+    },
+    "anchor": {
+      "type": "string",
+      "maxLength": 48,
+      "regex": "^[a-z0-9][a-z0-9-]{0,47}$"
+    }
+  }
+}

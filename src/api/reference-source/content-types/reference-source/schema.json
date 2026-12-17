@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "reference_sources",
+  "info": {
+    "singularName": "reference-source",
+    "pluralName": "reference-sources",
+    "displayName": "Reference source",
+    "description": "مصدر أو طبعة يُحال إليها (يدخلها المالك). طبعة النص القرآني تُختار من هنا."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "edition": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "publisher": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "year": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "kind": {
+      "type": "enumeration",
+      "enum": [
+        "mushaf_edition",
+        "book",
+        "article",
+        "lecture",
+        "website",
+        "other"
+      ]
+    },
+    "review": {
+      "type": "component",
+      "repeatable": false,
+      "component": "editorial.review"
+    }
+  }
+}

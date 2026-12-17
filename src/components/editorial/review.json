@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_editorial_reviews",
+  "info": {
+    "displayName": "Editorial review",
+    "icon": "check",
+    "description": "حالة المراجعة. الاعتماد لصاحب الموقع فقط، ويُربط بنسخة المحتوى نفسها؛ أي تعديل بعده يعيد الحالة إلى «قيد المراجعة»."
+  },
+  "options": {},
+  "attributes": {
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "draft",
+        "in_review",
+        "approved",
+        "changes_requested"
+      ],
+      "default": "draft",
+      "required": true
+    },
+    "ownerNote": {
+      "type": "text",
+      "maxLength": 2000,
+      "private": true
+    },
+    "approvedRevisionHash": {
+      "type": "string",
+      "maxLength": 64,
+      "private": true,
+      "visible": false,
+      "configurable": false
+    },
+    "approvedBy": {
+      "type": "string",
+      "maxLength": 200,
+      "private": true
+    },
+    "approvedAt": {
+      "type": "datetime",
+      "private": true
+    }
+  }
+}

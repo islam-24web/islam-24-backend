@@ -1,0 +1,64 @@
+{
+  "collectionName": "components_editorial_journey_steps",
+  "info": {
+    "displayName": "Journey step",
+    "icon": "arrowRight",
+    "description": "خطوة في رحلة: هدف واحد فقط."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "note": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "targetAnchor": {
+      "type": "string",
+      "maxLength": 48,
+      "regex": "^[a-z0-9][a-z0-9-]{0,47}$"
+    },
+    "startSeconds": {
+      "type": "integer",
+      "min": 0,
+      "max": 86400
+    },
+    "name": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::divine-name.divine-name"
+    },
+    "passage": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::quran-passage.quran-passage"
+    },
+    "article": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::article.article"
+    },
+    "video": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::video.video"
+    },
+    "audio": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::audio-recording.audio-recording"
+    },
+    "source": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::reference-source.reference-source"
+    },
+    "journey": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::journey.journey"
+    }
+  }
+}

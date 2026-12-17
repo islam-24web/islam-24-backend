@@ -73,12 +73,16 @@
     "featuredImage": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "audio": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["audios"]
+      "allowedTypes": [
+        "audios"
+      ]
     },
     "lastReviewedAt": {
       "type": "date"
@@ -97,6 +101,26 @@
       "type": "component",
       "repeatable": false,
       "component": "shared.seo"
+    },
+    "sections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "editorial.section"
+    },
+    "marginLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "editorial.link"
+    },
+    "nextStep": {
+      "type": "component",
+      "repeatable": false,
+      "component": "editorial.link"
+    },
+    "review": {
+      "type": "component",
+      "repeatable": false,
+      "component": "editorial.review"
     }
   }
 }

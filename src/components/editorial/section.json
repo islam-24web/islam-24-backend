@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_editorial_sections",
+  "info": {
+    "displayName": "Reading section",
+    "icon": "layer",
+    "description": "قسم بمعرّف ثابت (anchor) تُربط به المراجع والتسجيلات. لا تغيّر المعرّف بعد النشر."
+  },
+  "options": {},
+  "attributes": {
+    "anchor": {
+      "type": "string",
+      "required": true,
+      "maxLength": 48,
+      "regex": "^[a-z0-9][a-z0-9-]{0,47}$"
+    },
+    "heading": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "body": {
+      "type": "blocks"
+    }
+  }
+}

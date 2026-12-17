@@ -1,0 +1,100 @@
+{
+  "kind": "collectionType",
+  "collectionName": "videos",
+  "info": {
+    "singularName": "video",
+    "pluralName": "videos",
+    "displayName": "Video",
+    "description": "فيديو يوتيوب للمالك. الصق الرابط في youtubeInput ويُستخرج المعرّف ويُتحقق منه تلقائيًا."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "youtubeInput": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "youtubeId": {
+      "type": "string",
+      "maxLength": 11,
+      "regex": "^[A-Za-z0-9_-]{11}$"
+    },
+    "poster": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "originalDate": {
+      "type": "date"
+    },
+    "captions": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "min": 1,
+      "max": 86400
+    },
+    "summary": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "chapters": {
+      "type": "component",
+      "repeatable": true,
+      "component": "media.chapter"
+    },
+    "transcript": {
+      "type": "blocks"
+    },
+    "series": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::media-series.media-series"
+    },
+    "links": {
+      "type": "component",
+      "repeatable": true,
+      "component": "editorial.link"
+    },
+    "sources": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::reference-source.reference-source"
+    },
+    "searchText": {
+      "type": "text",
+      "maxLength": 20000,
+      "configurable": false
+    },
+    "review": {
+      "type": "component",
+      "repeatable": false,
+      "component": "editorial.review"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

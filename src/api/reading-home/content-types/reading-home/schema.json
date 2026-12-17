@@ -1,0 +1,50 @@
+{
+  "kind": "singleType",
+  "collectionName": "reading_homes",
+  "info": {
+    "singularName": "reading-home",
+    "pluralName": "reading-homes",
+    "displayName": "Reading home",
+    "description": "الصفحة الرئيسية الجديدة: مقدمة ونقطة بداية ورحلة وتسلسل مختار (حتى ٨)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 600
+    },
+    "startingPoint": {
+      "type": "component",
+      "repeatable": false,
+      "component": "editorial.link"
+    },
+    "journey": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::journey.journey"
+    },
+    "sequence": {
+      "type": "component",
+      "repeatable": true,
+      "component": "editorial.link",
+      "max": 8
+    },
+    "review": {
+      "type": "component",
+      "repeatable": false,
+      "component": "editorial.review"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

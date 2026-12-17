@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "quran_surahs",
+  "info": {
+    "singularName": "quran-surah",
+    "pluralName": "quran-surahs",
+    "displayName": "Qur'an surah (metadata)",
+    "description": "أسماء السور وعدد آياتها كما يعتمدها المالك (اختياري؛ يُستخدم للعرض والتحقق من المدى)."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "number": {
+      "type": "integer",
+      "required": true,
+      "unique": true,
+      "min": 1,
+      "max": 114
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "ayahCount": {
+      "type": "integer",
+      "min": 1,
+      "max": 999
+    }
+  }
+}

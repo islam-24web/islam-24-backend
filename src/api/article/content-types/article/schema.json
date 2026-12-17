@@ -112,6 +112,16 @@
       "type": "component",
       "repeatable": true,
       "component": "shared.source-citation"
+    },
+    "review": {
+      "type": "component",
+      "repeatable": false,
+      "component": "editorial.review"
+    },
+    "searchText": {
+      "type": "text",
+      "maxLength": 20000,
+      "configurable": false
     }
   }
 }

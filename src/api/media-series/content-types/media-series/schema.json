@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "media_series_list",
+  "info": {
+    "singularName": "media-series",
+    "pluralName": "media-series-list",
+    "displayName": "Media series",
+    "description": "سلسلة تجمع تسجيلات أو مقاطع فيديو."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 1200
+    }
+  }
+}
