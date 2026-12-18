@@ -286,6 +286,193 @@ export interface BlocksYoutubeEmbed extends Struct.ComponentSchema {
   };
 }
 
+export interface EditorialJourneyStep extends Struct.ComponentSchema {
+  collectionName: 'components_editorial_journey_steps';
+  info: {
+    description: '\u062E\u0637\u0648\u0629 \u0641\u064A \u0631\u062D\u0644\u0629: \u0647\u062F\u0641 \u0648\u0627\u062D\u062F \u0641\u0642\u0637.';
+    displayName: 'Journey step';
+    icon: 'arrowRight';
+  };
+  attributes: {
+    article: Schema.Attribute.Relation<'oneToOne', 'api::article.article'>;
+    audio: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::audio-recording.audio-recording'
+    >;
+    journey: Schema.Attribute.Relation<'oneToOne', 'api::journey.journey'>;
+    name: Schema.Attribute.Relation<'oneToOne', 'api::divine-name.divine-name'>;
+    note: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 600;
+      }>;
+    passage: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::quran-passage.quran-passage'
+    >;
+    source: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::reference-source.reference-source'
+    >;
+    startSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 86400;
+          min: 0;
+        },
+        number
+      >;
+    targetAnchor: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 48;
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    video: Schema.Attribute.Relation<'oneToOne', 'api::video.video'>;
+  };
+}
+
+export interface EditorialLink extends Struct.ComponentSchema {
+  collectionName: 'components_editorial_links';
+  info: {
+    description: '\u0631\u0627\u0628\u0637 \u064A\u0639\u062A\u0645\u062F\u0647 \u0627\u0644\u0645\u0627\u0644\u0643: \u0646\u0648\u0639 \u0627\u0644\u0639\u0644\u0627\u0642\u0629 + \u0647\u062F\u0641 \u0648\u0627\u062D\u062F \u0641\u0642\u0637. \u00AB\u0648\u0631\u0648\u062F \u0646\u0635\u064A \u0645\u0628\u0627\u0634\u0631\u00BB \u064A\u062E\u062A\u0644\u0641 \u0639\u0646 \u00AB\u0627\u0631\u062A\u0628\u0627\u0637 \u062A\u062D\u0631\u064A\u0631\u064A\u00BB.';
+    displayName: 'Editorial link';
+    icon: 'link';
+  };
+  attributes: {
+    article: Schema.Attribute.Relation<'oneToOne', 'api::article.article'>;
+    audio: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::audio-recording.audio-recording'
+    >;
+    journey: Schema.Attribute.Relation<'oneToOne', 'api::journey.journey'>;
+    label: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+    name: Schema.Attribute.Relation<'oneToOne', 'api::divine-name.divine-name'>;
+    passage: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::quran-passage.quran-passage'
+    >;
+    relationType: Schema.Attribute.Enumeration<
+      [
+        'direct_occurrence',
+        'editorial_association',
+        'explains',
+        'recording',
+        'source',
+        'next_step',
+      ]
+    > &
+      Schema.Attribute.Required;
+    sectionId: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 48;
+      }>;
+    source: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::reference-source.reference-source'
+    >;
+    startSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 86400;
+          min: 0;
+        },
+        number
+      >;
+    targetAnchor: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 48;
+      }>;
+    video: Schema.Attribute.Relation<'oneToOne', 'api::video.video'>;
+  };
+}
+
+export interface EditorialReview extends Struct.ComponentSchema {
+  collectionName: 'components_editorial_reviews';
+  info: {
+    description: '\u062D\u0627\u0644\u0629 \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629. \u0627\u0644\u0627\u0639\u062A\u0645\u0627\u062F \u0644\u0635\u0627\u062D\u0628 \u0627\u0644\u0645\u0648\u0642\u0639 \u0641\u0642\u0637\u060C \u0648\u064A\u064F\u0631\u0628\u0637 \u0628\u0646\u0633\u062E\u0629 \u0627\u0644\u0645\u062D\u062A\u0648\u0649 \u0646\u0641\u0633\u0647\u0627\u061B \u0623\u064A \u062A\u0639\u062F\u064A\u0644 \u0628\u0639\u062F\u0647 \u064A\u0639\u064A\u062F \u0627\u0644\u062D\u0627\u0644\u0629 \u0625\u0644\u0649 \u00AB\u0642\u064A\u062F \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629\u00BB.';
+    displayName: 'Editorial review';
+    icon: 'check';
+  };
+  attributes: {
+    approvedAt: Schema.Attribute.DateTime & Schema.Attribute.Private;
+    approvedBy: Schema.Attribute.String &
+      Schema.Attribute.Private &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    approvedRevisionHash: Schema.Attribute.String &
+      Schema.Attribute.Private &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 64;
+      }>;
+    ownerNote: Schema.Attribute.Text &
+      Schema.Attribute.Private &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 2000;
+      }>;
+    status: Schema.Attribute.Enumeration<
+      ['draft', 'in_review', 'approved', 'changes_requested']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'draft'>;
+  };
+}
+
+export interface EditorialSection extends Struct.ComponentSchema {
+  collectionName: 'components_editorial_sections';
+  info: {
+    description: '\u0642\u0633\u0645 \u0628\u0645\u0639\u0631\u0651\u0641 \u062B\u0627\u0628\u062A (anchor) \u062A\u064F\u0631\u0628\u0637 \u0628\u0647 \u0627\u0644\u0645\u0631\u0627\u062C\u0639 \u0648\u0627\u0644\u062A\u0633\u062C\u064A\u0644\u0627\u062A. \u0644\u0627 \u062A\u063A\u064A\u0651\u0631 \u0627\u0644\u0645\u0639\u0631\u0651\u0641 \u0628\u0639\u062F \u0627\u0644\u0646\u0634\u0631.';
+    displayName: 'Reading section';
+    icon: 'layer';
+  };
+  attributes: {
+    anchor: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 48;
+      }>;
+    body: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+  };
+}
+
+export interface MediaChapter extends Struct.ComponentSchema {
+  collectionName: 'components_media_chapters';
+  info: {
+    description: '\u0641\u0635\u0644 \u062F\u0627\u062E\u0644 \u062A\u0633\u062C\u064A\u0644: \u0639\u0646\u0648\u0627\u0646 \u0648\u0648\u0642\u062A \u0627\u0644\u0628\u062F\u0627\u064A\u0629 \u0628\u0627\u0644\u062B\u0648\u0627\u0646\u064A.';
+    displayName: 'Chapter';
+    icon: 'clock';
+  };
+  attributes: {
+    anchor: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 48;
+      }>;
+    startSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 86400;
+          min: 0;
+        },
+        number
+      >;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+  };
+}
+
 export interface NavigationSocialLink extends Struct.ComponentSchema {
   collectionName: 'components_navigation_social_links';
   info: {
@@ -450,6 +637,7 @@ export interface SharedSeo extends Struct.ComponentSchema {
       }>;
     no_index: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     og_image: Schema.Attribute.Media<'images'>;
+    structured_data: Schema.Attribute.JSON;
   };
 }
 
@@ -500,6 +688,11 @@ declare module '@strapi/strapi' {
       'blocks.services-block': BlocksServicesBlock;
       'blocks.text-block': BlocksTextBlock;
       'blocks.youtube-embed': BlocksYoutubeEmbed;
+      'editorial.journey-step': EditorialJourneyStep;
+      'editorial.link': EditorialLink;
+      'editorial.review': EditorialReview;
+      'editorial.section': EditorialSection;
+      'media.chapter': MediaChapter;
       'navigation.social-link': NavigationSocialLink;
       'shared.app-card': SharedAppCard;
       'shared.daily-tile': SharedDailyTile;

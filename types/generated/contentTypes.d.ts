@@ -1086,6 +1086,11 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
         number
       > &
       Schema.Attribute.DefaultTo<5>;
+    review: Schema.Attribute.Component<'editorial.review', false>;
+    searchText: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20000;
+      }>;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     show_in_editor_pick: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
@@ -1099,6 +1104,72 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 160;
       }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiAudioRecordingAudioRecording
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'audio_recordings';
+  info: {
+    description: '\u062A\u0633\u062C\u064A\u0644 \u0635\u0648\u062A\u064A \u0644\u0644\u0645\u0627\u0644\u0643 (\u064A\u064F\u062A\u062D\u0642\u0642 \u0645\u0646 \u0646\u0648\u0639 \u0627\u0644\u0645\u0644\u0641 \u0639\u0644\u0649 \u0627\u0644\u062E\u0627\u062F\u0645).';
+    displayName: 'Audio recording';
+    pluralName: 'audio-recordings';
+    singularName: 'audio-recording';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    chapters: Schema.Attribute.Component<'media.chapter', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    durationSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 86400;
+          min: 1;
+        },
+        number
+      >;
+    file: Schema.Attribute.Media<'audios'>;
+    links: Schema.Attribute.Component<'editorial.link', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::audio-recording.audio-recording'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    recordedAt: Schema.Attribute.Date;
+    review: Schema.Attribute.Component<'editorial.review', false>;
+    searchText: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20000;
+      }>;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    series: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::media-series.media-series'
+    >;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    sources: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::reference-source.reference-source'
+    >;
+    summary: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 2000;
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    transcript: Schema.Attribute.Blocks;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1290,10 +1361,12 @@ export interface ApiDivineNameDivineName extends Struct.CollectionTypeSchema {
       'api::divine-name.divine-name'
     > &
       Schema.Attribute.Private;
+    marginLinks: Schema.Attribute.Component<'editorial.link', true>;
     mercyPair: Schema.Attribute.Relation<
       'manyToMany',
       'api::divine-name.divine-name'
     >;
+    nextStep: Schema.Attribute.Component<'editorial.link', false>;
     number: Schema.Attribute.Integer &
       Schema.Attribute.Required &
       Schema.Attribute.Unique &
@@ -1318,10 +1391,12 @@ export interface ApiDivineNameDivineName extends Struct.CollectionTypeSchema {
       'api::divine-name.divine-name'
     >;
     quranOccurrences: Schema.Attribute.JSON;
+    review: Schema.Attribute.Component<'editorial.review', false>;
     rootLetters: Schema.Attribute.String &
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 20;
       }>;
+    sections: Schema.Attribute.Component<'editorial.section', true>;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'transliteration'> & Schema.Attribute.Required;
     sources: Schema.Attribute.Component<'shared.source-citation', true>;
@@ -1476,56 +1551,6 @@ export interface ApiJobCategoryJobCategory extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiJobSubscriberJobSubscriber
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'job_subscribers';
-  info: {
-    description: 'Email subscribers for the daily job digest. Token-gated confirmation + unsubscribe.';
-    displayName: 'Job Subscriber';
-    pluralName: 'job-subscribers';
-    singularName: 'job-subscriber';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    confirmationToken: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.Private &
-      Schema.Attribute.Unique &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 128;
-        minLength: 32;
-      }>;
-    confirmedAt: Schema.Attribute.DateTime;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    email: Schema.Attribute.Email &
-      Schema.Attribute.Required &
-      Schema.Attribute.Unique;
-    lastDigestSentAt: Schema.Attribute.DateTime;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::job-subscriber.job-subscriber'
-    > &
-      Schema.Attribute.Private;
-    preferredLocale: Schema.Attribute.Enumeration<['en', 'ar']> &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'en'>;
-    publishedAt: Schema.Attribute.DateTime;
-    subscribedCategories: Schema.Attribute.Relation<
-      'manyToMany',
-      'api::job-category.job-category'
-    >;
-    unsubscribedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiJobJob extends Struct.CollectionTypeSchema {
   collectionName: 'jobs';
   info: {
@@ -1549,18 +1574,57 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
           localized: false;
         };
       }>;
+    applicationUrl: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     applyUrl: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
         };
       }>;
-    company: Schema.Attribute.Relation<'manyToOne', 'api::company.company'>;
+    category: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    company: Schema.Attribute.Relation<'manyToOne', 'api::company.company'> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    companyWebsite: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    contractDetails: Schema.Attribute.RichText &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    contractType: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     datePosted: Schema.Attribute.DateTime &
-      Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
@@ -1599,8 +1663,13 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
         };
       }> &
       Schema.Attribute.DefaultTo<'FULL_TIME'>;
+    expiresAt: Schema.Attribute.Date &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     externalId: Schema.Attribute.String &
-      Schema.Attribute.Required &
       Schema.Attribute.Unique &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1633,6 +1702,21 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
         },
         number
       >;
+    isPublished: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<false>;
+    isReferral: Schema.Attribute.Boolean &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<false>;
     jobCategory: Schema.Attribute.Relation<
       'manyToOne',
       'api::job-category.job-category'
@@ -1648,6 +1732,12 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
       Schema.Attribute.DefaultTo<'TELECOMMUTE'>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::job.job'>;
+    locationEligibility: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     metaDescription: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1666,6 +1756,22 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 60;
       }>;
+    originalTitle: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+      }>;
+    payText: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     physicalLocation: Schema.Attribute.Component<
       'shared.physical-location',
       false
@@ -1680,6 +1786,27 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
+        };
+      }>;
+    remoteType: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    requirements: Schema.Attribute.RichText &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    responsibilities: Schema.Attribute.RichText &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
         };
       }>;
     salaryCurrency: Schema.Attribute.String &
@@ -1722,6 +1849,24 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
           localized: false;
         };
       }>;
+    seoDescription: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+    seoTitle: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
     slug: Schema.Attribute.UID<'title'> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1729,6 +1874,13 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
         };
       }>;
     source: Schema.Attribute.Relation<'manyToOne', 'api::source.source'>;
+    sourceReviewedAt: Schema.Attribute.Date &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     sourceUrl: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -1737,14 +1889,31 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
         };
       }>;
     status: Schema.Attribute.Enumeration<
-      ['active', 'expired', 'rejected_halal', 'rejected_quality', 'draft']
+      [
+        'active',
+        'expired',
+        'rejected_halal',
+        'rejected_quality',
+        'draft',
+        'under_review',
+        'published',
+        'closed',
+      ]
     > &
+      Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
         };
       }> &
       Schema.Attribute.DefaultTo<'draft'>;
+    summary: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     tags: Schema.Attribute.JSON &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1761,11 +1930,19 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 255;
       }>;
+    titleArabic: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 255;
+      }>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     validThrough: Schema.Attribute.DateTime &
-      Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
@@ -1778,6 +1955,48 @@ export interface ApiJobJob extends Struct.CollectionTypeSchema {
         };
       }> &
       Schema.Attribute.DefaultTo<0>;
+  };
+}
+
+export interface ApiJourneyJourney extends Struct.CollectionTypeSchema {
+  collectionName: 'journeys';
+  info: {
+    description: '\u0631\u062D\u0644\u0629: \u062E\u0637\u0648\u0627\u062A \u0645\u0631\u062A\u0651\u0628\u0629 \u0628\u064A\u0646 \u0635\u0641\u062D\u0627\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u064A\u0631\u062A\u0651\u0628\u0647\u0627 \u0627\u0644\u0645\u0627\u0644\u0643.';
+    displayName: 'Journey';
+    pluralName: 'journeys';
+    singularName: 'journey';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    ending: Schema.Attribute.Blocks;
+    intro: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 1200;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::journey.journey'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    review: Schema.Attribute.Component<'editorial.review', false>;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    steps: Schema.Attribute.Component<'editorial.journey-step', true>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1812,6 +2031,44 @@ export interface ApiLeaderboardSnapshotLeaderboardSnapshot
       Schema.Attribute.Required;
     topUsers: Schema.Attribute.JSON;
     totalParticipants: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiMediaSeriesMediaSeries extends Struct.CollectionTypeSchema {
+  collectionName: 'media_series_list';
+  info: {
+    description: '\u0633\u0644\u0633\u0644\u0629 \u062A\u062C\u0645\u0639 \u062A\u0633\u062C\u064A\u0644\u0627\u062A \u0623\u0648 \u0645\u0642\u0627\u0637\u0639 \u0641\u064A\u062F\u064A\u0648.';
+    displayName: 'Media series';
+    pluralName: 'media-series-list';
+    singularName: 'media-series';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 1200;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::media-series.media-series'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1989,6 +2246,141 @@ export interface ApiPointsEventPointsEvent extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiQuranPassageQuranPassage
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'quran_passages';
+  info: {
+    description: '\u0645\u0642\u0637\u0639 \u0642\u0631\u0622\u0646\u064A \u064A\u062F\u062E\u0644\u0647 \u0627\u0644\u0645\u0627\u0644\u0643 \u062D\u0631\u0641\u064A\u064B\u0627 \u0645\u0639 \u0637\u0628\u0639\u062A\u0647. \u0627\u0644\u0645\u0644\u0627\u062D\u0638\u0629 \u0627\u0644\u062A\u062D\u0631\u064A\u0631\u064A\u0629 \u0645\u0646\u0641\u0635\u0644\u0629 \u0639\u0646 \u0627\u0644\u0646\u0635. \u0627\u0644\u0645\u0639\u0631\u0651\u0641 (slug) \u064A\u064F\u062D\u0633\u0628 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627 \u0645\u0646 \u0627\u0644\u0633\u0648\u0631\u0629 \u0648\u0627\u0644\u0622\u064A\u0627\u062A.';
+    displayName: "Qur'an passage";
+    pluralName: 'quran-passages';
+    singularName: 'quran-passage';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    arabicText: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20000;
+      }>;
+    ayahEnd: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 999;
+          min: 1;
+        },
+        number
+      >;
+    ayahStart: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 999;
+          min: 1;
+        },
+        number
+      >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    editorialNote: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    links: Schema.Attribute.Component<'editorial.link', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::quran-passage.quran-passage'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    review: Schema.Attribute.Component<'editorial.review', false>;
+    searchText: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20000;
+      }>;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.String &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 11;
+      }>;
+    sources: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::reference-source.reference-source'
+    >;
+    surah: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 114;
+          min: 1;
+        },
+        number
+      >;
+    textEdition: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::reference-source.reference-source'
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiQuranSurahQuranSurah extends Struct.CollectionTypeSchema {
+  collectionName: 'quran_surahs';
+  info: {
+    description: '\u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0633\u0648\u0631 \u0648\u0639\u062F\u062F \u0622\u064A\u0627\u062A\u0647\u0627 \u0643\u0645\u0627 \u064A\u0639\u062A\u0645\u062F\u0647\u0627 \u0627\u0644\u0645\u0627\u0644\u0643 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A\u061B \u064A\u064F\u0633\u062A\u062E\u062F\u0645 \u0644\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0645\u062F\u0649).';
+    displayName: "Qur'an surah (metadata)";
+    pluralName: 'quran-surahs';
+    singularName: 'quran-surah';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    ayahCount: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 999;
+          min: 1;
+        },
+        number
+      >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::quran-surah.quran-surah'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    number: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 114;
+          min: 1;
+        },
+        number
+      >;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiRankRank extends Struct.CollectionTypeSchema {
   collectionName: 'ranks';
   info: {
@@ -2080,6 +2472,112 @@ export interface ApiRankRank extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiReadingHomeReadingHome extends Struct.SingleTypeSchema {
+  collectionName: 'reading_homes';
+  info: {
+    description: '\u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629: \u0645\u0642\u062F\u0645\u0629 \u0648\u0646\u0642\u0637\u0629 \u0628\u062F\u0627\u064A\u0629 \u0648\u0631\u062D\u0644\u0629 \u0648\u062A\u0633\u0644\u0633\u0644 \u0645\u062E\u062A\u0627\u0631 (\u062D\u062A\u0649 \u0668).';
+    displayName: 'Reading home';
+    pluralName: 'reading-homes';
+    singularName: 'reading-home';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    intro: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 600;
+      }>;
+    journey: Schema.Attribute.Relation<'oneToOne', 'api::journey.journey'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::reading-home.reading-home'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    review: Schema.Attribute.Component<'editorial.review', false>;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    sequence: Schema.Attribute.Component<'editorial.link', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 8;
+        },
+        number
+      >;
+    startingPoint: Schema.Attribute.Component<'editorial.link', false>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiReferenceSourceReferenceSource
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'reference_sources';
+  info: {
+    description: '\u0645\u0635\u062F\u0631 \u0623\u0648 \u0637\u0628\u0639\u0629 \u064A\u064F\u062D\u0627\u0644 \u0625\u0644\u064A\u0647\u0627 (\u064A\u062F\u062E\u0644\u0647\u0627 \u0627\u0644\u0645\u0627\u0644\u0643). \u0637\u0628\u0639\u0629 \u0627\u0644\u0646\u0635 \u0627\u0644\u0642\u0631\u0622\u0646\u064A \u062A\u064F\u062E\u062A\u0627\u0631 \u0645\u0646 \u0647\u0646\u0627.';
+    displayName: 'Reference source';
+    pluralName: 'reference-sources';
+    singularName: 'reference-source';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    author: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    edition: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    kind: Schema.Attribute.Enumeration<
+      ['mushaf_edition', 'book', 'article', 'lecture', 'website', 'other']
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::reference-source.reference-source'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    publisher: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    review: Schema.Attribute.Component<'editorial.review', false>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    url: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 2048;
+      }>;
+    year: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20;
+      }>;
   };
 }
 
@@ -2230,6 +2728,78 @@ export interface ApiUserProfileUserProfile extends Struct.CollectionTypeSchema {
     watchedLectures: Schema.Attribute.JSON;
     weeklyPoints: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     weekStartedAt: Schema.Attribute.DateTime;
+  };
+}
+
+export interface ApiVideoVideo extends Struct.CollectionTypeSchema {
+  collectionName: 'videos';
+  info: {
+    description: '\u0641\u064A\u062F\u064A\u0648 \u064A\u0648\u062A\u064A\u0648\u0628 \u0644\u0644\u0645\u0627\u0644\u0643. \u0627\u0644\u0635\u0642 \u0627\u0644\u0631\u0627\u0628\u0637 \u0641\u064A youtubeInput \u0648\u064A\u064F\u0633\u062A\u062E\u0631\u062C \u0627\u0644\u0645\u0639\u0631\u0651\u0641 \u0648\u064A\u064F\u062A\u062D\u0642\u0642 \u0645\u0646\u0647 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627.';
+    displayName: 'Video';
+    pluralName: 'videos';
+    singularName: 'video';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    captions: Schema.Attribute.Media<'files'>;
+    chapters: Schema.Attribute.Component<'media.chapter', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    durationSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 86400;
+          min: 1;
+        },
+        number
+      >;
+    links: Schema.Attribute.Component<'editorial.link', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::video.video'> &
+      Schema.Attribute.Private;
+    originalDate: Schema.Attribute.Date;
+    poster: Schema.Attribute.Media<'images'>;
+    publishedAt: Schema.Attribute.DateTime;
+    review: Schema.Attribute.Component<'editorial.review', false>;
+    searchText: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20000;
+      }>;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    series: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::media-series.media-series'
+    >;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    sources: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::reference-source.reference-source'
+    >;
+    summary: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 2000;
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    transcript: Schema.Attribute.Blocks;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    youtubeId: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 11;
+      }>;
+    youtubeInput: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
   };
 }
 
@@ -2755,23 +3325,30 @@ declare module '@strapi/strapi' {
       'api::app-setting.app-setting': ApiAppSettingAppSetting;
       'api::app-task.app-task': ApiAppTaskAppTask;
       'api::article.article': ApiArticleArticle;
+      'api::audio-recording.audio-recording': ApiAudioRecordingAudioRecording;
       'api::category.category': ApiCategoryCategory;
       'api::company.company': ApiCompanyCompany;
       'api::divine-name.divine-name': ApiDivineNameDivineName;
       'api::footer.footer': ApiFooterFooter;
       'api::homepage.homepage': ApiHomepageHomepage;
       'api::job-category.job-category': ApiJobCategoryJobCategory;
-      'api::job-subscriber.job-subscriber': ApiJobSubscriberJobSubscriber;
       'api::job.job': ApiJobJob;
+      'api::journey.journey': ApiJourneyJourney;
       'api::leaderboard-snapshot.leaderboard-snapshot': ApiLeaderboardSnapshotLeaderboardSnapshot;
+      'api::media-series.media-series': ApiMediaSeriesMediaSeries;
       'api::navigation.navigation': ApiNavigationNavigation;
       'api::newsletter-subscriber.newsletter-subscriber': ApiNewsletterSubscriberNewsletterSubscriber;
       'api::page.page': ApiPagePage;
       'api::points-event.points-event': ApiPointsEventPointsEvent;
+      'api::quran-passage.quran-passage': ApiQuranPassageQuranPassage;
+      'api::quran-surah.quran-surah': ApiQuranSurahQuranSurah;
       'api::rank.rank': ApiRankRank;
+      'api::reading-home.reading-home': ApiReadingHomeReadingHome;
+      'api::reference-source.reference-source': ApiReferenceSourceReferenceSource;
       'api::source.source': ApiSourceSource;
       'api::sync-log.sync-log': ApiSyncLogSyncLog;
       'api::user-profile.user-profile': ApiUserProfileUserProfile;
+      'api::video.video': ApiVideoVideo;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
